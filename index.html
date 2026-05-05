@@ -463,7 +463,6 @@ footer {
     }
     
     function onTouchMove(e) {
-        e.preventDefault();
         if (e.touches[0]) {
             onMouseMove(e.touches[0]);
         }
@@ -471,7 +470,7 @@ footer {
     
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('touchstart', (e) => {
         if (e.touches[0]) onMouseMove(e.touches[0]);
     });
